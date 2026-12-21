@@ -16,6 +16,20 @@
   summary { cursor: pointer; }
   .small { font-size: .9em; color: #555; }
   footer { margin-top: 3em; font-size: .9em; color: #555; border-top: 1px solid #ccc; padding-top: .5em; }
+  /* マニュアル用 */
+  h3.chap { margin-top: 2em; border-left: 4px solid #999; padding-left: .4em; }
+  h4 { font-size: .95em; margin: 1em 0 .2em; }
+  ol { margin: .3em 0; padding-left: 1.6em; }
+  figure { margin: .8em 0; }
+  figure img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+  figcaption { font-size: .85em; color: #555; }
+  table { border-collapse: collapse; margin: .4em 0; font-size: .9em; }
+  th, td { border: 1px solid #ccc; padding: .2em .5em; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; white-space: nowrap; }
+  code, kbd { font-family: monospace; background: #f3f3f3; padding: 0 .25em; }
+  .note { font-size: .9em; background: #f6f6f6; border-left: 3px solid #bbb; padding: .3em .6em; margin: .5em 0; }
+  .lamp { display: inline-block; width: 12px; height: 12px; vertical-align: middle; margin-right: .3em; border-radius: 2px; }
+  .toc ul { padding-left: 1.2em; }
 </style>
 </head>
 <body>
@@ -29,6 +43,7 @@
 <ul>
   <li><a href="files/bmstracker-2.7stable.zip">v2.7</a></li>
 </ul>
+<p><a href="#manual">使い方(マニュアル)</a></p>
 <details>
   <summary>過去のバージョン</summary>
   <ul>
@@ -43,6 +58,342 @@
 <ul>
   <li><a href="files/bmstracker-LR2-3.1stable.zip">v3.1</a></li>
 </ul>
+
+
+<h2 id="manual">bmstracker用マニュアル</h2>
+
+<div class="toc">
+<ul>
+  <li><a href="#m-overview">1. 概要</a></li>
+  <li><a href="#m-env">2. 動作環境</a></li>
+  <li><a href="#m-setup">3. セットアップ</a></li>
+  <li><a href="#m-ui">4. 画面の説明</a>
+    <ul>
+      <li><a href="#m-ui-main">4.1 メイン画面</a></li>
+      <li><a href="#m-ui-basic">4.2 基本設定タブ</a></li>
+      <li><a href="#m-ui-detail">4.3 詳細設定タブ</a></li>
+    </ul>
+  </li>
+  <li><a href="#m-html">5. 出力HTMLの見方</a>
+    <ul>
+      <li><a href="#m-html-tl">5.1 差分タイムライン</a></li>
+      <li><a href="#m-html-hist">5.2 全件タイムライン</a></li>
+      <li><a href="#m-html-ops">5.3 ボタンと操作</a></li>
+    </ul>
+  </li>
+  <li><a href="#m-calendar">6. 打鍵カレンダー</a></li>
+  <li><a href="#m-playcount">7. プレイ回数ランキング</a></li>
+  <li><a href="#m-reftime">8. 基準時刻</a></li>
+  <li><a href="#m-filename">9. 出力ファイル名</a></li>
+  <li><a href="#m-files">10. 作られるファイル</a></li>
+  <li><a href="#m-contact">11. お問い合わせ</a></li>
+</ul>
+</div>
+
+
+<h3 class="chap" id="m-overview">1. 概要</h3>
+<p>以下のようなプレイ記録を出力するツールです。</p>
+<ul>
+  <li>クリアランプ・スコアランク・BP・スコアの更新一覧</li>
+  <li>更新したものを時系列で並べたタイムライン</li>
+  <li>打鍵カレンダー、譜面のプレイ回数ランキング</li>
+</ul>
+※本体のデータベースは読み取り専用で開くため、本体の記録は書き換わりません
+
+
+<h3 class="chap" id="m-env">2. 動作環境</h3>
+<ul>
+  <li>Windows 10/11</li>
+</ul>
+
+
+<h3 class="chap" id="m-setup">3. セットアップ</h3>
+<figure>
+  <img src="img/setup_player.png" alt="セットアップで使う画面" width="584" height="512">
+  <figcaption>図1 セットアップで使う画面(青い数字は下の手順の番号に対応)</figcaption>
+</figure>
+
+<ol start="0">
+  <li>事前準備
+    <ul>
+      <li>zip を好きなフォルダに展開します。設定やHTMLもこのフォルダに書き出すので、<code>Program Files</code> のような書き込みに権限が要る場所は避けます。</li>
+      <li>起動時にエラーが出る場合は、Visual Studio 再頒布可能パッケージが必要です。<a href="https://learn.microsoft.com/ja-jp/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version">Microsoft の公式サイト</a>からダウンロードしてインストールしてください。</li>
+      <li><b>beatoraja / LR2oraja / bmz-player を起動する前に、本ソフトを一度立ち上げて設定しておくことを推奨します。</b></li>
+    </ul>
+  </li>
+  <li>本体の選択
+    <ul>
+      <li>画面下部の「本体」で、使う本体(oraja / BMZ)を選びます(初期状態は oraja)</li>
+      <li>設定は本体ごとに別々に保存されます。本体を切り替えると、その本体で最後に保存した設定が表示されます。</li>
+    </ul>
+  </li>
+  <li>プレイヤーフォルダの選択
+    <ul>
+      <li>「参照」ボタンを押します。
+        <ul>
+          <li>beatoraja / LR2oraja の場合: ファイルダイアログで、(beatoraja.exe のあるフォルダ)/player/(プレイヤー名) を選びます(デフォルトは player1)</li>
+          <li>BMZ Player の場合: ファイルダイアログで、(BMZのdataフォルダ)/profiles/(プロファイル名) を選びます(デフォルトは default)
+            <ul>
+              <li>data フォルダは、通常は BMZ の exe と同じ場所にある data フォルダです。exe の隣に data フォルダが無いインストール版などの場合は、<code>%APPDATA%\BMZ Player</code> フォルダです。</li>
+              <li>曲や難易度表の情報(data フォルダ直下の library.db)も自動で読み込むので、profiles フォルダや data フォルダ自体ではなく、必ず profiles の中のプロファイルのフォルダを選んでください。</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>難易度表の一覧
+    <ul>
+      <li>左のボックスに、読み込めた難易度表の一覧が出ます。</li>
+      <li>BMZ Player の場合は、BMZ に登録されている難易度表が出ます。BMZ 側で難易度表を追加・更新したときは、「再読込」ボタンで反映できます。</li>
+    </ul>
+  </li>
+  <li>難易度表の選択
+    <ul>
+      <li>難易度表記に使いたい難易度表を選んで、「→」ボタンを押します。</li>
+    </ul>
+  </li>
+  <li>表示する難易度表の確認
+    <ul>
+      <li>右のボックスに、表示するよう選んだ難易度表の一覧が出ます。</li>
+    </ul>
+  </li>
+  <li>優先順位の変更
+    <ul>
+      <li>上下の矢印ボタンで、難易度表の表示の優先順位を変えます。リストの上にある表ほど優先度が高くなります。</li>
+    </ul>
+  </li>
+  <li>選択解除
+    <ul>
+      <li>外したい難易度表を選んで、✕ ボタンを押します。</li>
+    </ul>
+  </li>
+  <li>基準時刻の選択
+    <ul>
+      <li>更新差分を取るときの基準になる時刻を選びます。</li>
+      <li>旧バージョンと同じ動作にしたいときは、選択肢の一番上(「0時」)を選びます。</li>
+    </ul>
+  </li>
+  <li>設定の保存
+    <ul>
+      <li>「設定を保存」を押します。</li>
+    </ul>
+  </li>
+  <li>html出力
+    <ul>
+      <li>プレイしたあとで「html出力」を押すと、HTMLが作られてブラウザで開きます。</li>
+    </ul>
+  </li>
+  <li>2回目以降
+    <ul>
+      <li>同梱の <code>instant.bat</code> をダブルクリックすると、GUIを経由せず保存した設定でHTMLを出力します(先に一度起動して「設定を保存」しておく必要があります)</li>
+      <li>「参照」ボタンでプレイヤーフォルダを選び直す必要はなく、「再読込」ボタンから難易度表を読み込めます。</li>
+    </ul>
+  </li>
+</ol>
+
+
+<h3 class="chap" id="m-ui">4. 画面の説明</h3>
+
+<h4 id="m-ui-main">4.1 メイン画面</h4>
+
+<figure>
+  <img src="img/main.png" alt="メイン画面" width="584" height="512">
+  <figcaption>図2 メイン画面</figcaption>
+</figure>
+
+<table>
+  <tr><th>番号</th><th>項目</th><th>説明</th></tr>
+  <tr><td>①</td><td>本体</td><td>oraja と bmz の切り替え。設定は本体ごとに別々に保存されます。未保存の変更があると、切り替える前に保存するか聞かれます。</td></tr>
+  <tr><td>②</td><td>タブ</td><td>基本設定 / 詳細設定</td></tr>
+  <tr><td>③</td><td>設定を保存</td><td>設定を保存します。そのときの記録を「前回」としても保存するので、基準時刻が「前回起動時」だと、ここが次の集計の開始点になります。</td></tr>
+  <tr><td>④</td><td>html出力</td><td>設定を保存し、更新記録のHTMLを作ります。</td></tr>
+  <tr><td>⑤</td><td>出力したファイルを自動で開く</td><td>出力されたHTML(更新記録・カレンダー・ランキング)を直接ブラウザで開くかどうかを選択できます。</td></tr>
+  <tr><td>⑥</td><td>更新履歴のhtmlを出力後に自動で終了する</td><td>「html出力」が成功したらツールを閉じます。警告が出たときは閉じません。本体ごとではなく共通の設定です。</td></tr>
+</table>
+
+
+<h4 id="m-ui-basic">4.2 基本設定タブ</h4>
+
+<figure>
+  <img src="img/tab_basic.png" alt="基本設定タブ" width="584" height="512">
+  <figcaption>図3 基本設定タブ</figcaption>
+</figure>
+
+<table>
+  <tr><th>番号</th><th>項目</th><th>説明</th></tr>
+  <tr><td>①</td><td>プレイヤーフォルダ</td><td>プレイヤーフォルダ(BMZはプロファイルフォルダ)のパス。直接入力や貼り付けもできます。</td></tr>
+  <tr><td>②</td><td>参照</td><td>フォルダを選びます。選ぶと難易度表も検索されます。</td></tr>
+  <tr><td>③</td><td>再読込</td><td>①のパスで難易度表を検索し直します。起動直後は左のリストが空なので、表を追加したいときはまずこれを押します。本体で難易度表を更新したあとや、段位名がおかしいときも押してください。</td></tr>
+  <tr><td>④</td><td>状態表示</td><td>「難易度表の検索が完了しました」などの表示</td></tr>
+  <tr><td>⑤</td><td>難易度表の一覧</td><td>見つかった難易度表</td></tr>
+  <tr><td>⑥</td><td>→</td><td>⑤で選んだ表を⑦に入れます。</td></tr>
+  <tr><td>⑦</td><td>使う難易度表</td><td>HTMLに表示される難易度表</td></tr>
+  <tr><td>⑧</td><td>↑ / ↓</td><td>⑦の順番を変えます。</td></tr>
+  <tr><td>⑨</td><td>✕</td><td>⑦から外します。</td></tr>
+  <tr><td>⑩</td><td>差分を取るときの基準時刻</td><td>どの時点からの更新を集計するか。「0時」「前回起動時」「指定の時間」から選びます<br>(<a href="#m-reftime">8章</a>)</td></tr>
+  <tr><td>⑪</td><td>打鍵ｶﾚﾝﾀﾞｰ出力</td><td><a href="#m-calendar">6章</a></td></tr>
+  <tr><td>⑫</td><td>ﾌﾟﾚｲ回数ﾗﾝｷﾝｸﾞ出力</td><td><a href="#m-playcount">7章</a></td></tr>
+  <tr><td>⑬</td><td>結果表示</td><td>⑪⑫の「出力成功」「出力失敗」が出ます。</td></tr>
+</table>
+
+<p>難易度表の順番の仕様↓</p>
+<ul>
+  <li>HTMLの難易度欄に、⑦の上から順に「★18, sl12」のような形で並びます。</li>
+  <li>更新リストは、⑦の一番上の表のレベルが高い順(例：★25 → ★18 の順)です。同じレベルなら次の順番の表で比べます。</li>
+  <li>どの表にも載っていない曲は難易度欄が空になり、下の方に表示されるようになります。</li>
+</ul>
+
+<p>キー操作</p>
+<table>
+  <tr><th>場所</th><th>キー</th><th>動作</th></tr>
+  <tr><td>左のリスト</td><td><kbd>Enter</kbd> / <kbd>→</kbd></td><td>右のリストに入れる</td></tr>
+  <tr><td>右のリスト</td><td><kbd>Delete</kbd> / <kbd>←</kbd></td><td>右のリストから外す</td></tr>
+</table>
+
+
+<h4 id="m-ui-detail">4.3 詳細設定タブ</h4>
+
+<figure>
+  <img src="img/tab_detail.png" alt="詳細設定タブ" width="584" height="512">
+  <figcaption>図4 詳細設定タブ</figcaption>
+</figure>
+
+<p>①「集計する項目」でチェックを入れた種類のものだけが表示されます</p>
+<table>
+  <tr><th>種類</th><th>項目</th><th>初期値</th></tr>
+  <tr><td rowspan="9">クリアランプ</td><td>Max</td><td>ON</td></tr>
+  <tr><td>Perfect</td><td>ON</td></tr>
+  <tr><td>Full Combo</td><td>ON</td></tr>
+  <tr><td>EX Hard</td><td>ON</td></tr>
+  <tr><td>Hard</td><td>ON</td></tr>
+  <tr><td>Normal</td><td>ON</td></tr>
+  <tr><td>Easy</td><td>ON</td></tr>
+  <tr><td>A-Easy</td><td>OFF</td></tr>
+  <tr><td>Failed(初プレイで未クリア)</td><td>OFF</td></tr>
+  <tr><td rowspan="4">スコアランク</td><td>Max-</td><td>OFF</td></tr>
+  <tr><td>AAA</td><td>ON</td></tr>
+  <tr><td>AA</td><td>OFF</td></tr>
+  <tr><td>A</td><td>OFF</td></tr>
+  <tr><td rowspan="2">数値</td><td>BP(BPの更新)</td><td>ON</td></tr>
+  <tr><td>Score(スコアの更新)</td><td>ON</td></tr>
+</table>
+
+<p>そのほかの項目です。</p>
+<table>
+  <tr><th>番号</th><th>項目</th><th>説明</th><th>初期値</th></tr>
+  <tr><td>②</td><td>FC以上のランプをまとめる</td><td>FC未満からいきなり Perfect / Max を出したとき「新規 FC」の欄にまとめます</td><td>OFF</td></tr>
+  <tr><td>③</td><td>累計ノーツ数を表示する</td><td>ページ上部に累計ノーツ数を表示します</td><td>ON</td></tr>
+  <tr><td>④</td><td>プレイ時間を表示する</td><td>期間のプレイ時間を出します<br>③もONなら累計プレイ時間も表示されます</td><td>ON</td></tr>
+  <tr><td>⑤</td><td>ランプ推移の表示</td><td>行の右端にランプ推移を表示します</td><td>ON</td></tr>
+  <tr><td>⑥</td><td>各楽曲の最小BPを表示する</td><td>行の右端にその曲の最小BPを出します</td><td>OFF</td></tr>
+  <tr><td>⑦</td><td>各楽曲の最高スコアを表示する</td><td>行の右端に「スコアランク/レート」を出します</td><td>OFF</td></tr>
+  <tr><td>⑧</td><td>更新差分のタイムラインを有効にする</td><td><a href="#m-html-tl">5.1</a></td><td>ON</td></tr>
+  <tr><td>⑨</td><td>全履歴のタイムラインを有効にする</td><td><a href="#m-html-hist">5.2</a><br>必要なデータが無い場合選択できません</td><td>ON</td></tr>
+  <tr><td>⑩</td><td>出力ファイル名</td><td>出力されるファイル名(拡張子を除く)<br>日付などを自動で入れることができます(<a href="#m-filename">9章</a>)。「画像として保存」を押したときに保存されるスクリーンショットも同名になります</td><td><code>latest</code></td></tr>
+</table>
+
+
+<h3 class="chap" id="m-html">5. 出力HTMLの見方</h3>
+
+<table>
+  <tr><th>色</th><th>ランプ</th></tr>
+  <tr><td><span class="lamp" style="background:#fff;border:1px solid #333;"></span></td><td>NO PLAY</td></tr>
+  <tr><td><span class="lamp" style="background:#aaaaaa;"></span></td><td>Failed</td></tr>
+  <tr><td><span class="lamp" style="background:#dd99dd;"></span></td><td>Assist Easy</td></tr>
+  <tr><td><span class="lamp" style="background:#ff99ff;"></span></td><td>A-Easy</td></tr>
+  <tr><td><span class="lamp" style="background:#99ff99;"></span></td><td>Easy</td></tr>
+  <tr><td><span class="lamp" style="background:#99ccff;"></span></td><td>Normal</td></tr>
+  <tr><td><span class="lamp" style="background:#ff9999;"></span></td><td>Hard</td></tr>
+  <tr><td><span class="lamp" style="background:#ffcc66;"></span></td><td>EX Hard</td></tr>
+  <tr><td><span class="lamp" style="background:linear-gradient(135deg,#ffb6c1,#ffdfba,#baffc9);"></span></td><td>Full Combo / Perfect / Max</td></tr>
+</table>
+
+
+<h4 id="m-html-tl">5.1 差分タイムライン</h4>
+<p>ページ下のボタンで切り替えます。期間中の更新をプレイごとに古い順で並べたものです。</p>
+
+<h4 id="m-html-hist">5.2 全件タイムライン</h4>
+<p>期間中の全プレイを、更新したかどうかに関係なく古い順に並べます。そのプレイの結果(BP・ランク / レート)だけを出します。</p>
+
+<p>beatoraja / LR2oraja では、プレイごとの記録が必要です。次のどちらかがある場合のみ作成されます</p>
+<ul>
+  <li>beatoraja 0.8.9 以降のみ存在する <code>scoredatalog.db</code></li>
+  <li>oraja_log_watcher で出力される <code>results.db</code></li>
+</ul>
+※両方ある場合は、同じプレイが重ならないよう1件にまとめます<br>
+※BMZ は本体のデータだけで作れます
+
+<h4 id="m-html-ops">5.3 ボタンと操作</h4>
+
+<p>ページの下に3つのボタンがあります。</p>
+<ul>
+  <li>表示切替(1つ目): 押すたびに 更新リスト → 差分タイムライン → 全件タイムライン → 更新リスト の順で切り替わります(無い場合は飛ばします)。ボタンに書かれているのは、次に表示されるものです。</li>
+  <li>レイアウト編集: 編集モードに入ります。行をクリックするとチェックが付いて薄くなり、もう一度押して編集モードを抜けると、チェックした行が隠れます。隠した行がある欄には「+n件」と出ます。</li>
+  <li>画像として保存: 今の表示をPNGで保存します(ファイル名はHTMLと同じ)。ボタンは画像に写りません。</li>
+</ul>
+<p>行を右クリックすると、その行が黄色でハイライトされます。もう一度右クリックで戻ります。</p>
+
+
+<h3 class="chap" id="m-calendar">6. 打鍵カレンダー</h3>
+<p>基本設定タブの「打鍵ｶﾚﾝﾀﾞｰ出力」で、日ごとの打鍵数をカレンダーにした <code>calendar.html</code> を作ります。</p>
+
+<ul>
+  <li>色は4段階で、その年にいちばん多く叩いた日を基準に、25%・50%・75%で分けています。凡例には実際のノーツ数が出ます。</li>
+  <li>マスにカーソルを合わせると、日付とノーツ数が出ます。</li>
+</ul>
+
+
+<h3 class="chap" id="m-playcount">7. プレイ回数ランキング</h3>
+<p>基本設定タブの「ﾌﾟﾚｲ回数ﾗﾝｷﾝｸﾞ出力」で、プレイ回数が多い譜面の上位50件を <code>playcount.html</code> に出力します</p>
+
+
+<h3 class="chap" id="m-reftime">8. 基準時刻</h3>
+<table>
+  <tr><th>設定</th><th>集計する期間</th><th>HTMLの見出し</th></tr>
+  <tr><td>0時</td><td>最後にプレイした日の0時から今まで</td><td>2026/12/21の記録</td></tr>
+  <tr><td>前回起動時</td><td>前回「html出力」か「設定を保存」を押したときから今まで</td><td>2026/12/20 ~ の記録</td></tr>
+  <tr><td>指定の時間</td><td>開始日の0時から終了日の24時まで</td><td>2026/12/01 ~ 2026/12/21の記録</td></tr>
+</table>
+<p>※「前回起動時」の区切りは、「html出力」だけでなく「設定を保存」でも更新されます。設定だけ変えるつもりで保存すると、それまでの分が次の集計から外れます</p>
+
+
+<h3 class="chap" id="m-filename">9. 出力ファイル名</h3>
+<p>詳細設定タブの「出力ファイル名」に以下の文字を入れると出力時に日付や時刻に置き換わります<br>(拡張子(<code>.html</code>)は自動で付きます)</p>
+<table>
+  <tr><th>書き方</th><th>置き換わる値</th></tr>
+  <tr><td><code>{y}</code> <code>{m}</code> <code>{d}</code></td><td>出力した日の 年(4桁)・月・日</td></tr>
+  <tr><td><code>{h}</code> <code>{min}</code> <code>{s}</code></td><td>出力した時刻の 時・分・秒</td></tr>
+  <tr><td><code>{s_y}</code> <code>{s_m}</code> <code>{s_d}</code> <code>{s_h}</code> <code>{s_min}</code> <code>{s_s}</code></td><td>集計期間の開始日時</td></tr>
+  <tr><td><code>{e_y}</code> <code>{e_m}</code> <code>{e_d}</code> <code>{e_h}</code> <code>{e_min}</code> <code>{e_s}</code></td><td>集計期間の終了日時</td></tr>
+</table>
+<p>例</p>
+<ul>
+  <li><code>{y}{m}{d}</code> → <code>20261221.html</code></li>
+  <li><code>log_{y}{m}{d}_{h}{min}</code> → <code>log_20261221_1716.html</code>(出力のたびに別ファイルになります)</li>
+</ul>
+<p class="small">ファイル名に使えない文字(<code>\ / : * ? " &lt; &gt; | ' `</code>)は <code>_</code> に置き換わります。空欄だと <code>latest</code> になります。同名のファイルがある場合上書きされます。</p>
+
+
+<h3 class="chap" id="m-files">10. 作られるファイル</h3>
+<table>
+  <tr><th>ファイル</th><th>内容</th></tr>
+  <tr><td><code>settings.cfg</code></td><td>oraja 用の設定</td></tr>
+  <tr><td><code>common.cfg</code></td><td>共通設定</td></tr>
+  <tr><td><code>score.db</code></td><td>「前回起動時」用に保存した記録</td></tr>
+  <tr><td><code>course.dat</code></td><td>段位名のキャッシュ(難易度表を検索したときに作られます)</td></tr>
+  <tr><td><code>bmstracker.log</code></td><td>動作ログ(起動のたびに作り直されます)</td></tr>
+  <tr><td><code>calendar.html</code></td><td>打鍵カレンダー</td></tr>
+  <tr><td><code>playcount.html</code></td><td>プレイ回数ランキング</td></tr>
+  <tr><td><code>bmz\settings.cfg</code></td><td>BMZ 用の設定</td></tr>
+  <tr><td><code>bmz\snapshot.db</code></td><td>BMZ の「前回起動時」用に保存した記録</td></tr>
+</table>
+<p class="small">バージョンアップは、新しい exe で上書きすれば設定や記録を引き継げます。</p>
+
+
+<h3 class="chap" id="m-contact">11. お問い合わせ</h3>
+<p>不具合報告は Twitter(<a href="https://twitter.com/fe9437">@fe9437</a>)のDMまでお願いします。</p>
+
 
 </body>
 </html>
