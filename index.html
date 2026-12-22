@@ -41,12 +41,13 @@
 <h3>bmstracker</h3>
 <p>プレイ記録閲覧ツール</p>
 <ul>
-  <li><a href="files/bmstracker-2.7stable.zip">v2.7</a></li>
+  <li><a href="https://github.com/t0raji/bms-tools/releases/tag/v2.7.3">v2.7.3</a></li>
 </ul>
 <p><a href="#manual">使い方(マニュアル)</a></p>
 <details>
   <summary>過去のバージョン</summary>
   <ul>
+    <li><a href="files/bmstracker-2.7stable.zip">v2.7</a></li>
     <li><a href="files/bmstracker-2.3stable.zip">v2.3</a></li>
   </ul>
 </details>
@@ -85,8 +86,7 @@
   <li><a href="#m-playcount">7. プレイ回数ランキング</a></li>
   <li><a href="#m-reftime">8. 基準時刻</a></li>
   <li><a href="#m-filename">9. 出力ファイル名</a></li>
-  <li><a href="#m-files">10. 作られるファイル</a></li>
-  <li><a href="#m-contact">11. お問い合わせ</a></li>
+  <li><a href="#m-contact">10. お問い合わせ</a></li>
 </ul>
 </div>
 
@@ -181,7 +181,7 @@
   </li>
   <li>html出力
     <ul>
-      <li>プレイしたあとで「html出力」を押すと、HTMLが作られてブラウザで開きます。</li>
+      <li>プレイしたあとで「html出力」を押すと、更新履歴のHTMLが作られます。</li>
     </ul>
   </li>
   <li>2回目以降
@@ -204,7 +204,7 @@
 
 <table>
   <tr><th>番号</th><th>項目</th><th>説明</th></tr>
-  <tr><td>①</td><td>本体</td><td>oraja と bmz の切り替え。設定は本体ごとに別々に保存されます。未保存の変更があると、切り替える前に保存するか聞かれます。</td></tr>
+  <tr><td>①</td><td>本体</td><td>oraja と bmz の切り替え。未保存の変更があると、切り替える前に保存するか聞かれます。（設定は本体ごとに別々に保存されます）</td></tr>
   <tr><td>②</td><td>タブ</td><td>基本設定 / 詳細設定</td></tr>
   <tr><td>③</td><td>設定を保存</td><td>設定を保存します。そのときの記録を「前回」としても保存するので、基準時刻が「前回起動時」だと、ここが次の集計の開始点になります。</td></tr>
   <tr><td>④</td><td>html出力</td><td>設定を保存し、更新記録のHTMLを作ります。</td></tr>
@@ -223,7 +223,7 @@
 <table>
   <tr><th>番号</th><th>項目</th><th>説明</th></tr>
   <tr><td>①</td><td>プレイヤーフォルダ</td><td>プレイヤーフォルダ(BMZはプロファイルフォルダ)のパス。直接入力や貼り付けもできます。</td></tr>
-  <tr><td>②</td><td>参照</td><td>フォルダを選びます。選ぶと難易度表も検索されます。</td></tr>
+  <tr><td>②</td><td>参照</td><td>フォルダを選びます（選択すると自動的に難易度表が検索されます）</td></tr>
   <tr><td>③</td><td>再読込</td><td>①のパスで難易度表を検索し直します。起動直後は左のリストが空なので、表を追加したいときはまずこれを押します。本体で難易度表を更新したあとや、段位名がおかしいときも押してください。</td></tr>
   <tr><td>④</td><td>状態表示</td><td>「難易度表の検索が完了しました」などの表示</td></tr>
   <tr><td>⑤</td><td>難易度表の一覧</td><td>見つかった難易度表</td></tr>
@@ -289,7 +289,7 @@
   <tr><td>⑥</td><td>各楽曲の最小BPを表示する</td><td>行の右端にその曲の最小BPを出します</td><td>OFF</td></tr>
   <tr><td>⑦</td><td>各楽曲の最高スコアを表示する</td><td>行の右端に「スコアランク/レート」を出します</td><td>OFF</td></tr>
   <tr><td>⑧</td><td>更新差分のタイムラインを有効にする</td><td><a href="#m-html-tl">5.1</a></td><td>ON</td></tr>
-  <tr><td>⑨</td><td>全履歴のタイムラインを有効にする</td><td><a href="#m-html-hist">5.2</a><br>必要なデータが無い場合選択できません</td><td>ON</td></tr>
+  <tr><td>⑨</td><td>全履歴のタイムラインを有効にする</td><td><a href="#m-html-hist">5.2</a><br>※必要なデータが無い場合選択できません</td><td>ON</td></tr>
   <tr><td>⑩</td><td>出力ファイル名</td><td>出力されるファイル名(拡張子を除く)<br>日付などを自動で入れることができます(<a href="#m-filename">9章</a>)。「画像として保存」を押したときに保存されるスクリーンショットも同名になります</td><td><code>latest</code></td></tr>
 </table>
 
@@ -332,7 +332,7 @@
   <li>レイアウト編集: 編集モードに入ります。行をクリックするとチェックが付いて薄くなり、もう一度押して編集モードを抜けると、チェックした行が隠れます。隠した行がある欄には「+n件」と出ます。</li>
   <li>画像として保存: 今の表示をPNGで保存します(ファイル名はHTMLと同じ)。ボタンは画像に写りません。</li>
 </ul>
-<p>行を右クリックすると、その行が黄色でハイライトされます。もう一度右クリックで戻ります。</p>
+<p>行を右クリックするとその行が黄色でハイライトされます。もう一度右クリックすると戻ります。</p>
 
 
 <h3 class="chap" id="m-calendar">6. 打鍵カレンダー</h3>
@@ -375,23 +375,7 @@
 <p class="small">ファイル名に使えない文字(<code>\ / : * ? " &lt; &gt; | ' `</code>)は <code>_</code> に置き換わります。空欄だと <code>latest</code> になります。同名のファイルがある場合上書きされます。</p>
 
 
-<h3 class="chap" id="m-files">10. 作られるファイル</h3>
-<table>
-  <tr><th>ファイル</th><th>内容</th></tr>
-  <tr><td><code>settings.cfg</code></td><td>oraja 用の設定</td></tr>
-  <tr><td><code>common.cfg</code></td><td>共通設定</td></tr>
-  <tr><td><code>score.db</code></td><td>「前回起動時」用に保存した記録</td></tr>
-  <tr><td><code>course.dat</code></td><td>段位名のキャッシュ(難易度表を検索したときに作られます)</td></tr>
-  <tr><td><code>bmstracker.log</code></td><td>動作ログ(起動のたびに作り直されます)</td></tr>
-  <tr><td><code>calendar.html</code></td><td>打鍵カレンダー</td></tr>
-  <tr><td><code>playcount.html</code></td><td>プレイ回数ランキング</td></tr>
-  <tr><td><code>bmz\settings.cfg</code></td><td>BMZ 用の設定</td></tr>
-  <tr><td><code>bmz\snapshot.db</code></td><td>BMZ の「前回起動時」用に保存した記録</td></tr>
-</table>
-<p class="small">バージョンアップは、新しい exe で上書きすれば設定や記録を引き継げます。</p>
-
-
-<h3 class="chap" id="m-contact">11. お問い合わせ</h3>
+<h3 class="chap" id="m-contact">10. お問い合わせ</h3>
 <p>不具合報告は Twitter(<a href="https://twitter.com/fe9437">@fe9437</a>)のDMまでお願いします。</p>
 
 
