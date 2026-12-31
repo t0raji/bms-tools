@@ -17,7 +17,6 @@
   .small { font-size: .9em; color: #555; }
   .err { color: #b00; }
   footer { margin-top: 3em; font-size: .9em; color: #555; border-top: 1px solid #ccc; padding-top: .5em; }
-  /* マニュアル用 */
   h3.chap { margin-top: 2em; border-left: 4px solid #999; padding-left: .4em; }
   h4 { font-size: .95em; margin: 1em 0 .2em; }
   ol { margin: .3em 0; padding-left: 1.6em; }
@@ -87,28 +86,35 @@
 </ul>
 <p class="small">※BMZ Player は本体のデータだけで作れるので不要です。</p>
 <ul>
-  <li><a href="files/beatoraja_log_watcher.exe">v1.0 をダウンロード</a></li>
+  <li><a href="https://github.com/t0raji/bms-tools/releases/tag/v2.8">v1.0 (GitHub のリリースページ)</a></li>
 </ul>
+<p>使い方</p>
+<ol>
+  <li>bmstracker でプレイヤーフォルダを選び、「設定を保存」を押します。</li>
+  <li>ダウンロードした <code>beatoraja_log_watcher.exe</code> を <code>bmstracker.exe</code> と同じフォルダに置きます。</li>
+  <li>exe を起動すると、bmstracker の設定を読み取って oraja 本体が起動するので、そのままプレイします。</li>
+</ol>
 
 <h2>安定版</h2>
 <details>
   <summary>安定版・LR2専用版を表示</summary>
 
-  <h3>bmstracker (Beatoraja / LR2oraja / bmz-player 用)</h3>
+  <h3>bmstracker (Beatoraja / LR2oraja / bmz-player / LR2 用)</h3>
   <p>プレイ記録閲覧ツール</p>
   <ul>
-    <li><a href="https://github.com/t0raji/bms-tools/releases/tag/v2.7.3">v2.7.3</a></li>
+    <li><a href="https://github.com/t0raji/bms-tools/releases/tag/v2.8">v2.8</a></li>
   </ul>
   <p><a href="index.html#manual">使い方(マニュアル)</a></p>
   <details>
     <summary>過去のバージョン</summary>
     <ul>
+      <li><a href="https://github.com/t0raji/bms-tools/releases/tag/v2.7.3">v2.7.3</a></li>
       <li><a href="files/bmstracker-2.7stable.zip">v2.7</a></li>
       <li><a href="files/bmstracker-2.3stable.zip">v2.3</a></li>
     </ul>
   </details>
 
-  <h3>bmstracker-lr2 (LR2 用)</h3>
+  <h3>bmstracker-lr2 (旧 LR2 専用版)</h3>
   <p>プレイ記録閲覧ツール</p>
   <ul>
     <li><a href="files/bmstracker-LR2-3.1stable.zip">v3.1</a></li>
@@ -142,10 +148,11 @@
   <li><a href="#m-playcount">7. プレイ回数ランキング</a></li>
   <li><a href="#m-daily">8. 日別統計</a></li>
   <li><a href="#m-progress">9. 難易度表のランプ/スコア/BP状況</a></li>
-  <li><a href="#m-reftime">10. 基準時刻</a></li>
-  <li><a href="#m-filename">11. 出力ファイル名</a></li>
-  <li><a href="#m-lr2">12. LR2 で使う場合</a></li>
-  <li><a href="#m-contact">13. お問い合わせ</a></li>
+  <li><a href="#m-recap">10. Recap(年間の振り返り)</a></li>
+  <li><a href="#m-reftime">11. 基準時刻</a></li>
+  <li><a href="#m-filename">12. 出力ファイル名</a></li>
+  <li><a href="#m-lr2">13. LR2 で使う場合</a></li>
+  <li><a href="#m-contact">14. お問い合わせ</a></li>
 </ul>
 </div>
 
@@ -157,6 +164,7 @@
   <li>更新したものを時系列で並べたタイムライン</li>
   <li>打鍵カレンダー、譜面のプレイ回数ランキング、日ごとの統計</li>
   <li>難易度表のレベルごとのランプ・スコアランク・BPの内訳</li>
+  <li>1年間の振り返り(Recap)</li>
 </ul>
 ※本体のデータベースは読み取り専用で開くため、本体の記録は書き換わりません
 
@@ -280,7 +288,7 @@
   <tr><td>②</td><td>タブ</td><td>基本設定 / 詳細設定</td></tr>
   <tr><td>③</td><td>設定を保存</td><td>設定を保存します。そのときの記録を「前回」としても保存するので、基準時刻が「前回起動時」だと、ここが次の集計の開始点になります。</td></tr>
   <tr><td>④</td><td>更新履歴を出力</td><td>設定を保存し、更新記録のHTMLを作ります。</td></tr>
-  <tr><td>⑤</td><td>出力したファイルを自動で開く</td><td>出力されたHTML(更新記録・ランキング・難易度表の状況・カレンダー・日別統計)を直接ブラウザで開くかどうかを選択できます。</td></tr>
+  <tr><td>⑤</td><td>出力したファイルを自動で開く</td><td>出力されたHTML(更新記録・ランキング・難易度表の状況・カレンダー・日別統計・Recap)を直接ブラウザで開くかどうかを選択できます。</td></tr>
   <tr><td>⑥</td><td>更新履歴のhtmlを出力後に自動で終了する</td><td>「更新履歴を出力」が成功したらツールを閉じます。警告が出たときは閉じません。本体ごとではなく共通の設定です。</td></tr>
 </table>
 
@@ -303,16 +311,17 @@
   <tr><td>⑦</td><td>使う難易度表</td><td>HTMLに表示される難易度表</td></tr>
   <tr><td>⑧</td><td>↑ / ↓</td><td>⑦の順番を変えます。</td></tr>
   <tr><td>⑨</td><td>✕</td><td>⑦から外します。</td></tr>
-  <tr><td>⑩</td><td>差分を取るときの基準時刻</td><td>どの時点からの更新を集計するか。「0時」「前回起動時」「指定の時間」から選びます<br>(<a href="#m-reftime">10章</a>)</td></tr>
+  <tr><td>⑩</td><td>差分を取るときの基準時刻</td><td>どの時点からの更新を集計するか。「0時」「前回起動時」「指定の時間」から選びます<br>(<a href="#m-reftime">11章</a>)</td></tr>
   <tr><td>⑪</td><td>プレイ回数ランキング</td><td><a href="#m-playcount">7章</a></td></tr>
   <tr><td>⑫</td><td>難易度表のランプ/スコア/BP状況</td><td><a href="#m-progress">9章</a></td></tr>
   <tr><td>⑬</td><td>打鍵カレンダー</td><td><a href="#m-calendar">6章</a></td></tr>
   <tr><td>⑭</td><td>日別統計</td><td><a href="#m-daily">8章</a></td></tr>
-  <tr><td>⑮</td><td>結果表示</td><td>⑪～⑭の「出力成功」「出力失敗」が出ます。</td></tr>
+  <tr><td>⑮</td><td>Recap</td><td><a href="#m-recap">10章</a></td></tr>
+  <tr><td>⑯</td><td>結果表示</td><td>⑪～⑮の「出力成功」「出力失敗」が出ます。</td></tr>
 </table>
 
-<p>※④と⑮は、メッセージが無いときは何も表示されません<br>
-※本体が LR2 のときは⑬⑭が消え、「プレイヤー」の欄が出ます(<a href="#m-lr2">12章</a>)</p>
+<p>※④と⑯は、メッセージが無いときは何も表示されません<br>
+※本体が LR2 のときは⑬⑭⑮が消え、「プレイヤー」の欄が出ます(<a href="#m-lr2">13章</a>)</p>
 
 <p>難易度表の順番の仕様↓</p>
 <ul>
@@ -369,9 +378,9 @@
   <tr><td>⑨</td><td>全履歴のタイムラインを有効にする</td><td><a href="#m-html-hist">5.3</a><br>※必要なデータが無い場合選択できません</td><td>ON</td></tr>
   <tr><td>⑩</td><td>統計グラフ(ランプ/スコアランク/更新数)を表示する</td><td><a href="#m-html-stats">5.1</a></td><td>ON</td></tr>
   <tr><td>⑪</td><td>難易度表推移に表示する日</td><td>難易度表の状況を期間指定で出力したときに、推移に入れる日を選びます(<a href="#m-progress">9章</a>)<br>更新日のみ: グラフに変化があった日だけ<br>毎日: 変化が無い日も含めた全部の日</td><td>更新日のみ</td></tr>
-  <tr><td>⑫</td><td>出力ファイル名</td><td>出力されるファイル名(拡張子を除く)<br>日付などを自動で入れることができます(<a href="#m-filename">11章</a>)。「画像として保存」を押したときに保存されるスクリーンショットも同名になります</td><td><code>latest</code><br>BMZ: <code>latest_bmz</code><br>LR2: <code>latest_lr2</code></td></tr>
+  <tr><td>⑫</td><td>出力ファイル名</td><td>出力されるファイル名(拡張子を除く)<br>日付などを自動で入れることができます(<a href="#m-filename">12章</a>)。「画像として保存」を押したときに保存されるスクリーンショットも同名になります</td><td><code>latest</code><br>BMZ: <code>latest_bmz</code><br>LR2: <code>latest_lr2</code></td></tr>
 </table>
-<p>※本体が LR2 のときは表示されない項目があります(<a href="#m-lr2">12章</a>)</p>
+<p>※本体が LR2 のときは表示されない項目があります(<a href="#m-lr2">13章</a>)</p>
 
 
 <h3 class="chap" id="m-html">5. 出力HTMLの見方</h3>
@@ -479,7 +488,32 @@
 </ul>
 
 
-<h3 class="chap" id="m-reftime">10. 基準時刻</h3>
+<h3 class="chap" id="m-recap">10. Recap(年間の振り返り)</h3>
+<p>基本設定タブの「Recap」で、1年間のプレイを振り返る <code>recap.html</code> を作ります(BMZ は <code>recap_bmz.html</code>。LR2 では使えません)</p>
+<p>基準時刻の設定には関係なく、記録に残っている全期間から作ります。年はページ上部で切り替えられます。</p>
+
+<h4>載せる内容を選ぶ</h4>
+<p>ページを開くと、最初に選ぶ画面が出ます。選んだら「Recapを作成」を押します。</p>
+<ul>
+  <li>載せるレベル: 難易度表のランプのグラフに載せるレベルを選びます。基本設定タブの右のリストに難易度表を入れて出力すると出ます。</li>
+  <li>段位合格: その年にランプを更新して合格した段位・コースから選びます。</li>
+  <li>初達成: 難易度表のレベルで初めて出したランプ(Easy 以上)やスコアランク(A 以上)から選びます。</li>
+  <li>ハイライト: ランプ・スコア・BPを更新した曲から8件まで選びます。曲名・レベル・ランプなどで絞り込めます。</li>
+  <li>よくプレイした譜面: 年間(上位10件)と月ごと(上位3件)を載せるかを選びます。</li>
+</ul>
+<p>選んだ内容はブラウザに保存されます。</p>
+
+<h4>作成したページ</h4>
+<ul>
+  <li>総ノーツ・プレイ時間・プレイ日数・プレイ回数・更新数と、月ごとの推移が出ます(BMZ のプレイ時間は曲の長さからの推定です)</li>
+  <li>段位合格・初達成・ハイライトは、行をクリックすると虹枠・金枠を付けたり、並べ替えたり、外したりできます。ドラッグでも並べ替えられます。</li>
+  <li>難易度表のランプは、年初と年末(今年の場合は現在)を並べて表示します。</li>
+  <li>「選び直す」で選ぶ画面に戻ります。「画像として保存」でPNGを保存します。</li>
+</ul>
+<p class="note">よくプレイした譜面は、1プレイごとの記録から数えます。beatoraja / LR2oraja では <code>scoredatalog.db</code>(0.8.9 以降)か log watcher の <code>results.db</code> が必要で、記録が無い期間のプレイは数えません。</p>
+
+
+<h3 class="chap" id="m-reftime">11. 基準時刻</h3>
 <table>
   <tr><th>設定</th><th>集計する期間</th><th>HTMLの見出し</th></tr>
   <tr><td>0時</td><td>最後にプレイした日の0時から今まで</td><td>2026/12/21の記録</td></tr>
@@ -490,7 +524,7 @@
 ※LR2 では「前回起動時」しか使えません</p>
 
 
-<h3 class="chap" id="m-filename">11. 出力ファイル名</h3>
+<h3 class="chap" id="m-filename">12. 出力ファイル名</h3>
 <p>詳細設定タブの「出力ファイル名」に以下の文字を入れると出力時に日付や時刻に置き換わります<br>(拡張子(<code>.html</code>)は自動で付きます)</p>
 <table>
   <tr><th>書き方</th><th>置き換わる値</th></tr>
@@ -507,7 +541,7 @@
 <p class="small">ファイル名に使えない文字(<code>\ / : * ? " &lt; &gt; | ' `</code>)は <code>_</code> に置き換わります。空欄だと <code>latest</code> になります。同名のファイルがある場合上書きされます。</p>
 
 
-<h3 class="chap" id="m-lr2">12. LR2 で使う場合</h3>
+<h3 class="chap" id="m-lr2">13. LR2 で使う場合</h3>
 <p>LR2 はプレイ日時を記録しないため、前回保存した記録との比較で更新を調べます。</p>
 <ul>
   <li>初回は比べる記録が無いので、更新なしで出力されます。先に「設定を保存」か「更新履歴を出力」を一度押しておくと、次回からその時点との差分が出ます。</li>
@@ -518,7 +552,7 @@
 <ul>
   <li>基準時刻の「0時」「指定の時間」</li>
   <li>差分タイムライン、全件タイムライン(出力HTMLの表示切替ボタンも出ません)</li>
-  <li>打鍵カレンダー、日別統計</li>
+  <li>打鍵カレンダー、日別統計、Recap</li>
   <li>難易度表の状況の推移(現在の状況は出力できます)</li>
 </ul>
 
@@ -530,7 +564,7 @@
 </ul>
 
 
-<h3 class="chap" id="m-contact">13. お問い合わせ</h3>
+<h3 class="chap" id="m-contact">14. お問い合わせ</h3>
 <p>不具合報告は Twitter(<a href="https://twitter.com/shisyam0655">@shisyam0655</a>)のDMまでお願いします。</p>
 
 <footer>二次配布禁止</footer>
